@@ -24,7 +24,7 @@ export function RandomFactButton() {
 
   return (
     <div className="flex flex-col items-start gap-4">
-      <Button variant="grape" size="lg" onClick={roll} className="group">
+      <Button variant="grape" size="lg" onClick={roll} className="group" data-umami-event="Random fact">
         <Dices className="transition-transform group-hover:rotate-180" />
         Random Matt fact
         <Sparkles className="opacity-70" />

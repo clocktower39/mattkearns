@@ -140,7 +140,7 @@ function SectionHeading({ icon: Icon, children, hideIcon }) {
   );
 }
 
-function ContactItem({ icon: Icon, href, children }) {
+function ContactItem({ icon: Icon, href, event, children }) {
   const content = (
     <>
       <Icon size={14} className="shrink-0 opacity-80" />
@@ -149,7 +149,14 @@ function ContactItem({ icon: Icon, href, children }) {
   );
   const cls = "inline-flex items-center gap-1.5";
   return href ? (
-    <a href={href} target="_blank" rel="noreferrer" className={cn(cls, "hover:text-white")}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className={cn(cls, "hover:text-white")}
+      data-umami-event={event}
+      data-umami-event-from="resume"
+    >
       {content}
     </a>
   ) : (
@@ -253,14 +260,15 @@ export default function Resume() {
                 )}
               >
                 <ContactItem icon={MapPin}>Gilbert, AZ · Remote / Hybrid / Onsite</ContactItem>
-                <ContactItem icon={Mail} href="mailto:matt.kearns39@gmail.com">
+                <ContactItem icon={Mail} event="Email" href="mailto:matt.kearns39@gmail.com">
                   matt.kearns39@gmail.com
                 </ContactItem>
-                <ContactItem icon={GithubGlyph} href="https://www.github.com/clocktower39">
+                <ContactItem icon={GithubGlyph} event="GitHub" href="https://www.github.com/clocktower39">
                   github.com/clocktower39
                 </ContactItem>
                 <ContactItem
                   icon={LinkedinGlyph}
+                  event="LinkedIn"
                   href="https://www.linkedin.com/in/matthew-kearns-6b8865117/"
                 >
                   linkedin.com/in/matthew-kearns-6b8865117
@@ -283,6 +291,7 @@ export default function Resume() {
             <button
               type="button"
               aria-label="Print to PDF"
+              data-umami-event="Print resume"
               onClick={() => window.print()}
               className="inline-flex items-center justify-center rounded-lg border border-white/60 p-1.5 transition-colors hover:border-white hover:bg-white/10"
             >
@@ -460,6 +469,7 @@ export default function Resume() {
               </button>
               <button
                 type="button"
+                data-umami-event="Print resume"
                 onClick={() => {
                   setOptionsOpen(false);
                   setPendingPrint(true);

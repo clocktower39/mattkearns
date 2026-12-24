@@ -85,7 +85,7 @@ function Hero() {
               </a>
             </Button>
             <Button asChild variant="grape" size="lg">
-              <a href={GITHUB} target="_blank" rel="noreferrer">
+              <a href={GITHUB} target="_blank" rel="noreferrer" data-umami-event="GitHub" data-umami-event-from="top of page">
                 <GithubGlyph size={16} /> GitHub
               </a>
             </Button>

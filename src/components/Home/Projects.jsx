@@ -25,7 +25,13 @@ function ProjectCard({ project, index }) {
   const bar = ACCENT_BAR[project.accent] ?? ACCENT_BAR.green;
   const Wrapper = project.link ? "a" : "div";
   const wrapperProps = project.link
-    ? { href: project.link, target: "_blank", rel: "noreferrer" }
+    ? {
+        href: project.link,
+        target: "_blank",
+        rel: "noreferrer",
+        "data-umami-event": "Open project",
+        "data-umami-event-project": project.title,
+      }
     : {};
 
   return (

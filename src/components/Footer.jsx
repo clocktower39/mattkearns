@@ -52,13 +52,13 @@ export default function Footer() {
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <Button asChild variant="neon" size="lg">
-            <a href={`mailto:${EMAIL}`}>
+            <a href={`mailto:${EMAIL}`} data-umami-event="Email" data-umami-event-from="footer">
               <Mail /> Say hi
             </a>
           </Button>
           {SOCIALS.map(({ label, href, Icon }) => (
             <Button key={label} asChild variant="outline" size="icon" aria-label={label}>
-              <a href={href} target="_blank" rel="noreferrer">
+              <a href={href} target="_blank" rel="noreferrer" data-umami-event={label} data-umami-event-from="footer">
                 <Icon size={18} />
               </a>
             </Button>

@@ -4,6 +4,7 @@ import Terminal, { TerminalOutput, TerminalInput } from "react-terminal-ui";
 import { projects, games, books, movies, tvShows } from "../states";
 import { facts } from "../data/facts";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { track } from "../lib/track";
 
 const colors = {
   green: { hex: "#01A252" },
@@ -780,6 +781,12 @@ export default function TerminalController() {
   function handleInput(terminalInput) {
     const rawInput = (terminalInput || "").trim();
     const baseCwd = cwdRef.current;
+
+    // Only the names of commands listed under `help`; never what was typed.
+    if (rawInput) {
+      const typed = normalize(rawInput.split(/\s+/)[0]);
+      track("Terminal command", { command: COMMANDS.some((c) => c.name === typed) ? typed : "other" });
+    }
 
     setTerminalLineData((prev) => {
       const ld = [...prev];
