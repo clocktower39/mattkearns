@@ -676,7 +676,12 @@ export default function TerminalController() {
   useEffect(() => {
     const inputEl = document.querySelector(".terminal-hidden-input");
     if (!inputEl) return;
-    const handleInputChange = (event) => setCurrentInput(event.target.value);
+    // After the event, not during it: updating here straight away redraws the
+    // terminal's box with its old text before it has stored the new letter.
+    const handleInputChange = (event) => {
+      const value = event.target.value;
+      setTimeout(() => setCurrentInput(value));
+    };
     inputEl.addEventListener("input", handleInputChange);
     return () => inputEl.removeEventListener("input", handleInputChange);
   }, []);
