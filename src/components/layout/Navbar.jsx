@@ -80,7 +80,7 @@ export function Navbar() {
             </Link>
           ))}
           <Button asChild variant="neon" size="sm" className="ml-2">
-            <a href={GITHUB} target="_blank" rel="noreferrer">
+            <a href={GITHUB} target="_blank" rel="noreferrer" data-umami-event="GitHub" data-umami-event-from="menu">
               <GithubGlyph size={16} /> GitHub
             </a>
           </Button>
@@ -124,7 +124,7 @@ export function Navbar() {
               </Link>
             ))}
             <Button asChild variant="neon" size="sm" className="mt-2 w-full">
-              <a href={GITHUB} target="_blank" rel="noreferrer">
+              <a href={GITHUB} target="_blank" rel="noreferrer" data-umami-event="GitHub" data-umami-event-from="menu">
                 <GithubGlyph size={16} /> GitHub
               </a>
             </Button>

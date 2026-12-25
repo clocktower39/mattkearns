@@ -129,7 +129,7 @@ export default function Gaming() {
               </div>
 
               <Button asChild variant="leaf" className="w-full">
-                <a href={steamProfile.url} target="_blank" rel="noreferrer">
+                <a href={steamProfile.url} target="_blank" rel="noreferrer" data-umami-event="Steam profile">
                   <SteamGlyph size={16} /> View full Steam profile
                   <ExternalLink size={14} />
                 </a>

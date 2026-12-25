@@ -4,6 +4,7 @@ import Terminal, { TerminalOutput, TerminalInput } from "react-terminal-ui";
 import { projects, games, books, movies, tvShows } from "../states";
 import { facts } from "../data/facts";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { track } from "../lib/track";
 
 const colors = {
   green: { hex: "#01A252" },
@@ -676,7 +677,12 @@ export default function TerminalController() {
   useEffect(() => {
     const inputEl = document.querySelector(".terminal-hidden-input");
     if (!inputEl) return;
-    const handleInputChange = (event) => setCurrentInput(event.target.value);
+    // After the event, not during it: updating here straight away redraws the
+    // terminal's box with its old text before it has stored the new letter.
+    const handleInputChange = (event) => {
+      const value = event.target.value;
+      setTimeout(() => setCurrentInput(value));
+    };
     inputEl.addEventListener("input", handleInputChange);
     return () => inputEl.removeEventListener("input", handleInputChange);
   }, []);
@@ -775,6 +781,12 @@ export default function TerminalController() {
   function handleInput(terminalInput) {
     const rawInput = (terminalInput || "").trim();
     const baseCwd = cwdRef.current;
+
+    // Only the names of commands listed under `help`; never what was typed.
+    if (rawInput) {
+      const typed = normalize(rawInput.split(/\s+/)[0]);
+      track("Terminal command", { command: COMMANDS.some((c) => c.name === typed) ? typed : "other" });
+    }
 
     setTerminalLineData((prev) => {
       const ld = [...prev];
